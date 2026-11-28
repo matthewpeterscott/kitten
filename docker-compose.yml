@@ -1,0 +1,17 @@
+services:
+  kitten:
+    build: .
+    pull_policy: build   # rebuild from the latest code on every deploy
+    container_name: kitten-to-cat
+    ports:
+      - "8091:8080"
+    volumes:
+      - kitten-data:/app/data   # the cat lives here
+    environment:
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}   # set the real one as a Dockhand stack variable
+      TZ: Europe/London
+    restart: unless-stopped
+
+volumes:
+  kitten-data:

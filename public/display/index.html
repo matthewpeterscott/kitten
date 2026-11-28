@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kitten">
+<meta name="theme-color" content="#efdfc6">
+<link rel="icon" href="data:,">
+<title>Kitten</title>
+<link rel="stylesheet" href="/fonts/fredoka/500.css">
+<link rel="stylesheet" href="/fonts/fredoka/600.css">
+<link rel="stylesheet" href="/fonts/nunito/700.css">
+<link rel="stylesheet" href="/fonts/nunito/800.css">
+<link rel="stylesheet" href="/display/game.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Your kitten in the cattery"></canvas>
+
+<div id="hud">
+  <div class="namecard"><div class="paw-avatar" aria-hidden="true"></div><div><div class="name" id="name">Biscuit</div><div class="age" id="age">Kitten · 9 weeks old</div></div></div>
+
+  <div class="today" aria-label="Today's care"><span>Today</span><div id="paws"></div></div>
+
+  <div class="needs" id="needs"></div>
+
+  <div class="weather-chip" id="weather" hidden></div>
+
+  <div class="bubble" id="bubble" hidden><span id="bubble-text"></span></div>
+
+  <div class="actions" id="actions">
+    <button type="button" class="act feed" data-act="feed"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M2 11 C8 2 20 2 26 11 C20 20 8 20 2 11Z M26 11 L33 4 V18Z" fill="#fff"/><circle cx="9" cy="9" r="1.8" fill="#c8571f"/></svg><span>Feed</span><i class="badge" hidden>!</i></button>
+    <button type="button" class="act water" data-act="water"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2 C12 2 3 13 3 19 a9 9 0 0 0 18 0 C21 13 12 2 12 2Z" fill="#fff"/></svg><span>Water</span><i class="badge" hidden>!</i></button>
+    <button type="button" class="act tickle" data-act="tickle"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M10 34 C10 22 12 14 16 8 M16 8 C18 4 23 4 23 9 V20 M23 12 C24 8 29 8 29 12 V21 M29 14 C30 10 35 10 35 14 V24 C35 32 30 37 22 37 C16 37 12 36 10 34" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8 L8 11 M2 16 L7 16 M6 2 L9 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Tickle</span><i class="badge" hidden>!</i></button>
+    <button type="button" class="act play" data-act="play"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#fff"/><path d="M5 10 Q15 16 25 9 M4 18 Q15 12 26 20 M12 3 Q18 15 13 27" stroke="#3b8530" stroke-width="2" fill="none"/></svg><span>Play</span><i class="badge" hidden>!</i></button>
+  </div>
+
+  <div class="mode-bar" id="tickle-bar" hidden>
+    <div class="hint">Stroke <b class="catname">Biscuit</b> with your finger</div>
+    <div class="meter"><div id="tickle-meter"></div></div>
+    <button type="button" class="done" id="tickle-done">All done</button>
+  </div>
+
+  <div id="play-ui" hidden>
+    <button type="button" class="done top-left" id="play-done"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M14 3 L6 11 L14 19" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>All done</button>
+    <div class="toys" role="group" aria-label="Choose a toy">
+      <button type="button" data-toy="laser" aria-pressed="true">Laser</button>
+      <button type="button" data-toy="feather" aria-pressed="false">Feather</button>
+    </div>
+    <div class="timer"><div class="ring" id="play-ring"><span id="play-time">1:30</span></div><small>left to play</small></div>
+    <div class="play-hint">Move your finger to move the <span id="toy-word">light</span></div>
+    <div class="pounces"><b id="pounce-count">0</b> pounces</div>
+  </div>
+
+  <div class="sleep" id="sleep" hidden><div class="zzz">z z z</div><div id="sleep-text">Biscuit is asleep</div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<div id="offline" hidden>Reconnecting…</div>
+<script type="module" src="/display/game.js"></script>
+</body>
+</html>
